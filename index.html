@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fichas de RPG - Ordem Paranormal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app"></div>
+    
+    <!-- Modal de Criação/Edição -->
+    <div id="modal-personagem" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="fecharModal()">&times;</button>
+            <h2 id="modal-titulo">Criar Novo Personagem</h2>
+            <form id="formulario-personagem" onsubmit="salvarPersonagem(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profissao">Profissão/Ocupação</label>
+                        <input type="text" id="profissao" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="idade">Idade</label>
+                        <input type="number" id="idade" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="altura">Altura (cm)</label>
+                        <input type="number" id="altura" min="100" max="250" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="foto">Foto do Personagem</label>
+                    <input type="file" id="foto" accept="image/*">
+                    <div id="foto-preview" class="foto-preview"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vida-maxima">Vida Máxima</label>
+                        <input type="number" id="vida-maxima" min="1" value="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sanidade-maxima">Sanidade Máxima</label>
+                        <input type="number" id="sanidade-maxima" min="1" value="70" required>
+                    </div>
+                </div>
+
+                <fieldset class="atributos-form">
+                    <legend>Atributos Principais</legend>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="for">FOR (Força)</label>
+                            <input type="number" id="for" min="1" max="20" value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="agi">AGI (Agilidade)</label>
+                            <input type="number" id="agi" min="1" max="20" value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="con">CON (Constituição)</label>
+                            <input type="number" id="con" min="1" max="20" value="10" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="int">INT (Inteligência)</label>
+                            <input type="number" id="int" min="1" max="20" value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="car">CAR (Carisma)</label>
+                            <input type="number" id="car" min="1" max="20" value="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="per">PER (Percepção)</label>
+                            <input type="number" id="per" min="1" max="20" value="10" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tec">TEC (Tecnologia)</label>
+                            <input type="number" id="tec" min="1" max="20" value="10" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="origem">Origem</label>
+                    <textarea id="origem" rows="3" placeholder="De onde vem seu personagem?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="objetivo">Objetivo Atual</label>
+                    <textarea id="objetivo" rows="3" placeholder="Qual é seu objetivo?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventos">Eventos Marcantes</label>
+                    <textarea id="eventos" rows="3" placeholder="Que eventos marcaram sua vida?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="terror">Relação com o Terror</label>
+                    <textarea id="terror" rows="3" placeholder="Como você se relaciona com o paranormal?"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvar Personagem</button>
+                    <button type="button" class="btn btn-secondary" onclick="fecharModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
